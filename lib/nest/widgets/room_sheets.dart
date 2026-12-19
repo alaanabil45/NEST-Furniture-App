@@ -12,6 +12,7 @@ import 'nest_image.dart';
 import 'pressable.dart';
 import '../screens/add_piece_screen.dart';
 import '../state/custom_pieces_controller.dart';
+import '../core/feature_flags.dart';
 
 /// Small floating message at the bottom of the screen.
 void showNestToast(BuildContext context, String message, {double bottom = 16}) {
@@ -409,6 +410,7 @@ class _PiecePicker extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 14),
+          if (ownPiecesAvailable)
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24),
             child: Pressable(
